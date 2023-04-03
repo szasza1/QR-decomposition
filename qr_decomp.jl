@@ -1,4 +1,4 @@
-module QR
+module QRFactor
 using LinearAlgebra
 import Base.:*
 import Base.transpose
@@ -56,7 +56,7 @@ Base.transpose(A::GivensMatrix) = GivensMatrix(A.p, A.q, A.cos_t, -A.sin_t)
 function GQR(A::AbstractMatrix)
     n, m = size(A)
     Q = Matrix{Float64}(I, n, m)
-    R = copy(A)
+    R = copy(A) .|> Float64
 
     for col = 1:m-1 
         for row = col + 1 : n
@@ -81,7 +81,7 @@ end
 function HQR(A::AbstractMatrix)
     n = size(A, 2)
     Q = Matrix{Float64}(I, n, n)
-    R = copy(A)
+    R = copy(A) .|> Float64
 
     for k=1:(n-1)
         a = R[k:n, k];
