@@ -64,7 +64,8 @@ output_path = "./run_results.txt"
 
 type = "Real"
 for instance in range(1,10)
-    n = (rand(1) * 1000)[1] |> round |> Int
+    #n = (rand(1) * 1000)[1] |> round |> Int
+    n = 100 * instance
     A = rand(n,n) * 1000
 
     res = get_results(A)
@@ -77,7 +78,8 @@ end
 
 type = "BigInt"
 for instance in range(1,10)
-    n = (rand(1) * 1000)[1] |> round |> Int
+    #n = (rand(1) * 1000)[1] |> round |> Int
+    n = 100 * instance
     A = (rand(n,n) * 999) .+ 1 .|> round .|> Int
 
     res = get_results(A)
@@ -90,7 +92,8 @@ end
 
 type = "Int"
 for instance in range(1,10)
-    n = (rand(1) * 1000)[1] |> round |> Int
+    #n = (rand(1) * 1000)[1] |> round |> Int
+    n = 100 * instance
     A = rand(n,n) * 100 .|> round .|> Int
 
     res = get_results(A)
